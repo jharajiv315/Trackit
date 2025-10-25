@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up - Trackit</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="utility.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body class="dark-mode">
+    <div class="particles-container" id="particles"></div>
+    
+    <div class="auth-container">
+        <div class="auth-card glass-morphism">
+            <div class="auth-header">
+                <h1 class="auth-title neon-text">Create Account</h1>
+                <p class="auth-subtitle">Join Trackit and start building better habits</p>
+            </div>
+            
+            <form id="signup-form" class="auth-form">
+                <div class="form-group">
+                    <label for="username" class="form-label">Username</label>
+                    <div class="input-container">
+                        <input type="text" id="username" class="form-input" placeholder="johndoe" required>
+                        <div class="input-border"></div>
+                    </div>
+                    <div class="form-error" id="username-error"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" class="form-label">Email</label>
+                    <div class="input-container">
+                        <input type="email" id="email" class="form-input" placeholder="your@email.com" required>
+                        <div class="input-border"></div>
+                    </div>
+                    <div class="form-error" id="email-error"></div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="password" class="form-label">Password</label>
+                    <div class="input-container">
+                        <input type="password" id="password" class="form-input" placeholder="••••••••" required>
+                        <div class="input-border"></div>
+                        <button type="button" id="toggle-password" class="password-toggle">👁️</button>
+                    </div>
+                    <div class="form-error" id="password-error"></div>
+                    <div class="password-strength" id="password-strength">
+                        <div class="strength-bar"></div>
+                        <div class="strength-text">Password strength</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="confirm-password" class="form-label">Confirm Password</label>
+                    <div class="input-container">
+                        <input type="password" id="confirm-password" class="form-input" placeholder="••••••••" required>
+                        <div class="input-border"></div>
+                    </div>
+                    <div class="form-error" id="confirm-password-error"></div>
+                </div>
+                
+                <div class="form-options">
+                    <label class="checkbox-container">
+                        <input type="checkbox" id="agree-terms" required>
+                        <span class="checkmark"></span>
+                        I agree to the <a href="#" class="auth-link">Terms of Service</a> and <a href="#" class="auth-link">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="btn btn-primary btn-glow btn-full-width">Create Account</button>
+                
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+                
+                <div class="social-login">
+                    <button type="button" class="btn btn-social btn-google">
+                        <span class="social-icon">🔍</span> Sign up with Google
+                    </button>
+                    <button type="button" class="btn btn-social btn-github">
+                        <span class="social-icon">🐙</span> Sign up with GitHub
+                    </button>
+                </div>
+                
+                <div class="auth-footer">
+                    <p>Already have an account? <a href="login.html" class="auth-link">Login</a></p>
+                </div>
+            </form>
+        </div>
+        
+        <div class="auth-info">
+            <div class="info-content">
+                <h2 class="info-title">Why Choose Trackit?</h2>
+                <p class="info-description">
+                    Trackit is designed to help you build consistent habits and achieve your goals.
+                </p>
+                <ul class="info-features">
+                    <li class="info-feature">
+                        <span class="feature-icon">🎯</span>
+                        <span>Set and track custom goals</span>
+                    </li>
+                    <li class="info-feature">
+                        <span class="feature-icon">📈</span>
+                        <span>Monitor your progress over time</span>
+                    </li>
+                    <li class="info-feature">
+                        <span class="feature-icon">🏆</span>
+                        <span>Earn achievements and stay motivated</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification-container" id="notification-container"></div>
+    
+    <script src="auth.js"></script>
+    <script src="utils.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            createParticles();
+            initSignupForm();
+            initPasswordToggle();
+            initPasswordStrength();
+            checkRedirectIfLoggedIn();
+        });
+        
+        function initSignupForm() {
+            const form = document.getElementById('signup-form');
+            
+            form.addEventListener('submit', async (e) => {
+                e.preventDefault();
+                
+                const username = document.getElementById('username').value;
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                const confirmPassword = document.getElementById('confirm-password').value;
+                const agreeTerms = document.getElementById('agree-terms').checked;
+                
+                // Clear previous errors
+                clearFormErrors();
+                
+                // Validate
+                let isValid = true;
+                
+                if (username.length < 3) {
+                    showFormError('username-error', 'Username must be at least 3 characters');
+                    isValid = false;
+                }
+                
+                if (!validateEmail(email)) {
+                    showFormError('email-error', 'Please enter a valid email');
+                    isValid = false;
+                }
+                
+                if (password.length < 8) {
+                    showFormError('password-error', 'Password must be at least 8 characters');
+                    isValid = false;
+                }
+                
+                if (password !== confirmPassword) {
+                    showFormError('confirm-password-error', 'Passwords do not match');
+                    isValid = false;
+                }
+                
+                if (!agreeTerms) {
+                    showNotification('Please agree to the terms and conditions', 'error');
+                    isValid = false;
+                }
+                
+                if (!isValid) return;
+                
+                // Show loading state
+                const submitBtn = form.querySelector('button[type="submit"]');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = 'Creating account...';
+                submitBtn.disabled = true;
+                
+                try {
+                    // Attempt signup
+                    const result = await signupUser(username, email, password);
+                    
+                    if (result.success) {
+                        showNotification('Account created successfully! Redirecting...', 'success');
+                        setTimeout(() => {
+                            window.location.href = 'dashboard.html';
+                        }, 1500);
+                    } else {
+                        showFormError('email-error', result.message);
+                        submitBtn.textContent = originalText;
+                        submitBtn.disabled = false;
+                    }
+                } catch (error) {
+                    showNotification('An error occurred. Please try again.', 'error');
+                    submitBtn.textContent = originalText;
+                    submitBtn.disabled = false;
+                }
+            });
+        }
+        
+        function initPasswordToggle() {
+            const toggleBtn = document.getElementById('toggle-password');
+            const passwordInput = document.getElementById('password');
+            
+            toggleBtn.addEventListener('click', () => {
+                const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+                passwordInput.setAttribute('type', type);
+                toggleBtn.textContent = type === 'password' ? '👁️' : '👁️‍🗨️';
+            });
+        }
+        
+        function initPasswordStrength() {
+            const passwordInput = document.getElementById('password');
+            const strengthBar = document.querySelector('.strength-bar');
+            const strengthText = document.querySelector('.strength-text');
+            
+            passwordInput.addEventListener('input', () => {
+                const password = passwordInput.value;
+                const strength = calculatePasswordStrength(password);
+                
+                // Update strength bar
+                strengthBar.style.width = `${strength.percentage}%`;
+                strengthBar.style.backgroundColor = strength.color;
+                
+                // Update strength text
+                strengthText.textContent = strength.text;
+                strengthText.style.color = strength.color;
+            });
+        }
+        
+        function calculatePasswordStrength(password) {
+            let strength = 0;
+            
+            // Length check
+            if (password.length >= 8) strength += 25;
+            if (password.length >= 12) strength += 25;
+            
+            // Character variety checks
+            if (/[a-z]/.test(password)) strength += 12.5;
+            if (/[A-Z]/.test(password)) strength += 12.5;
+            if (/[0-9]/.test(password)) strength += 12.5;
+            if (/[^a-zA-Z0-9]/.test(password)) strength += 12.5;
+            
+            // Determine strength level
+            if (strength <= 25) {
+                return { percentage: strength, color: '#ff4757', text: 'Weak password' };
+            } else if (strength <= 50) {
+                return { percentage: strength, color: '#ffa502', text: 'Fair password' };
+            } else if (strength <= 75) {
+                return { percentage: strength, color: '#3742fa', text: 'Good password' };
+            } else {
+                return { percentage: strength, color: '#2ed573', text: 'Strong password' };
+            }
+        }
+        
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        function showFormError(elementId, message) {
+            const errorElement = document.getElementById(elementId);
+            errorElement.textContent = message;
+            errorElement.style.display = 'block';
+        }
+        
+        function clearFormErrors() {
+            const errorElements = document.querySelectorAll('.form-error');
+            errorElements.forEach(el => {
+                el.textContent = '';
+                el.style.display = 'none';
+            });
+        }
+        
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 5 + 1;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 20;
+                const duration = Math.random() * 20 + 10;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+        
+        function checkRedirectIfLoggedIn() {
+            if (isLoggedIn()) {
+                window.location.href = 'dashboard.html';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Trackit</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="utility.css">
+    <link rel="manifest" href="manifest.json">
+</head>
+<body class="dark-mode">
+    <div class="particles-container" id="particles"></div>
+    
+    <header class="navbar glass-morphism">
+        <div class="container flex-between">
+            <div class="logo-container">
+                <div class="logo">Trackit</div>
+            </div>
+            <nav class="nav-links">
+                <a href="dashboard.html" class="nav-link">Dashboard</a>
+                <a href="profile.html" class="nav-link active">Profile</a>
+                <button id="theme-toggle" class="btn-icon neon-glow">
+                    <span class="icon">🌙</span>
+                </button>
+                <button id="logout-btn" class="btn btn-secondary btn-sm">Logout</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="profile-container">
+        <aside class="sidebar glass-morphism">
+            <div class="sidebar-header">
+                <h2 class="sidebar-title">Menu</h2>
+            </div>
+            <ul class="sidebar-menu">
+                <li class="menu-item">
+                    <a href="dashboard.html" class="menu-link">
+                        <span class="menu-icon">📊</span>
+                        <span class="menu-text">Dashboard</span>
+                    </a>
+                </li>
+                <li class="menu-item active">
+                    <a href="profile.html" class="menu-link">
+                        <span class="menu-icon">👤</span>
+                        <span class="menu-text">Profile</span>
+                    </a>
+                </li>
+                <li class="menu-item">
+                    <button id="import-btn" class="menu-link">
+                        <span class="menu-icon">📥</span>
+                        <span class="menu-text">Import Data</span>
+                    </button>
+                </li>
+                <li class="menu-item">
+                    <button id="export-btn" class="menu-link">
+                        <span class="menu-icon">💾</span>
+                        <span class="menu-text">Export Data</span>
+                    </button>
+                </li>
+            </ul>
+        </aside>
+
+        <main class="main-content">
+            <div class="profile-header">
+                <h1 class="profile-title">Your Profile</h1>
+                <div class="profile-actions">
+                    <button id="edit-profile-btn" class="btn btn-primary btn-glow">Edit Profile</button>
+                </div>
+            </div>
+
+            <div class="profile-content">
+                <div class="profile-card card-float glass-morphism">
+                    <div class="profile-avatar-container">
+                        <div class="profile-avatar" id="profile-avatar">
+                            <div class="avatar-placeholder">👤</div>
+                        </div>
+                        <button id="change-avatar-btn" class="btn-icon avatar-change">📷</button>
+                    </div>
+                    <div class="profile-info">
+                        <h2 class="profile-name" id="profile-name">User</h2>
+                        <p class="profile-email" id="profile-email">user@example.com</p>
+                        <p class="profile-joined" id="profile-joined">Joined: January 1, 2023</p>
+                    </div>
+                </div>
+
+                <div class="stats-section">
+                    <h2 class="section-title">Your Statistics</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card card-float glass-morphism">
+                            <div class="stat-icon">🔥</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="longest-streak">0</div>
+                                <div class="stat-label">Longest Streak</div>
+                            </div>
+                        </div>
+                        <div class="stat-card card-float glass-morphism">
+                            <div class="stat-icon">📊</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="total-habits">0</div>
+                                <div class="stat-label">Total Habits</div>
+                            </div>
+                        </div>
+                        <div class="stat-card card-float glass-morphism">
+                            <div class="stat-icon">✅</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="total-completions">0</div>
+                                <div class="stat-label">Total Completions</div>
+                            </div>
+                        </div>
+                        <div class="stat-card card-float glass-morphism">
+                            <div class="stat-icon">📈</div>
+                            <div class="stat-content">
+                                <div class="stat-number" id="completion-rate">0%</div>
+                                <div class="stat-label">Completion Rate</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="analytics-section">
+                    <h2 class="section-title">Analytics</h2>
+                    <div class="analytics-grid">
+                        <div class="chart-container card-float glass-morphism">
+                            <h3 class="chart-title">Habit Categories</h3>
+                            <canvas id="category-chart" width="300" height="300"></canvas>
+                        </div>
+                        <div class="chart-container card-float glass-morphism">
+                            <h3 class="chart-title">Weekly Progress</h3>
+                            <canvas id="weekly-chart" width="300" height="300"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="achievements-section">
+                    <h2 class="section-title">Achievements</h2>
+                    <div class="achievements-grid">
+                        <div class="achievement-card card-float glass-morphism">
+                            <div class="achievement-icon">🏆</div>
+                            <div class="achievement-info">
+                                <h3 class="achievement-title">First Step</h3>
+                                <p class="achievement-description">Create your first habit</p>
+                            </div>
+                            <div class="achievement-status unlocked">Unlocked</div>
+                        </div>
+                        <div class="achievement-card card-float glass-morphism">
+                            <div class="achievement-icon">🔥</div>
+                            <div class="achievement-info">
+                                <h3 class="achievement-title">Week Warrior</h3>
+                                <p class="achievement-description">Maintain a 7-day streak</p>
+                            </div>
+                            <div class="achievement-status" id="week-warrior-status">Locked</div>
+                        </div>
+                        <div class="achievement-card card-float glass-morphism">
+                            <div class="achievement-icon">💎</div>
+                            <div class="achievement-info">
+                                <h3 class="achievement-title">Month Master</h3>
+                                <p class="achievement-description">Maintain a 30-day streak</p>
+                            </div>
+                            <div class="achievement-status" id="month-master-status">Locked</div>
+                        </div>
+                        <div class="achievement-card card-float glass-morphism">
+                            <div class="achievement-icon">🌟</div>
+                            <div class="achievement-info">
+                                <h3 class="achievement-title">Habit Hero</h3>
+                                <p class="achievement-description">Complete 100 habits</p>
+                            </div>
+                            <div class="achievement-status" id="habit-hero-status">Locked</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="data-section">
+                    <h2 class="section-title">Data Management</h2>
+                    <div class="data-actions">
+                        <button id="import-btn-main" class="btn btn-secondary btn-glow">Import Data</button>
+                        <button id="export-btn-main" class="btn btn-secondary btn-glow">Export Data</button>
+                        <button id="clear-data-btn" class="btn btn-danger btn-glow">Clear All Data</button>
+                    </div>
+                    <input type="file" id="import-file-input" accept=".json,.csv" style="display: none;">
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Edit Profile Modal -->
+    <div class="modal" id="edit-profile-modal">
+        <div class="modal-content glass-morphism">
+            <div class="modal-header">
+                <h2 class="modal-title">Edit Profile</h2>
+                <button class="modal-close" id="close-edit-modal">&times;</button>
+            </div>
+            <form id="edit-profile-form">
+                <div class="form-group">
+                    <label for="edit-name" class="form-label">Name</label>
+                    <input type="text" id="edit-name" class="form-input" placeholder="Your name">
+                </div>
+                <div class="form-group">
+                    <label for="edit-email" class="form-label">Email</label>
+                    <input type="email" id="edit-email" class="form-input" placeholder="your@email.com">
+                </div>
+                <button type="submit" class="btn btn-primary btn-glow btn-full-width">Save Changes</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Avatar Selection Modal -->
+    <div class="modal" id="avatar-modal">
+        <div class="modal-content glass-morphism">
+            <div class="modal-header">
+                <h2 class="modal-title">Choose Avatar</h2>
+                <button class="modal-close" id="close-avatar-modal">&times;</button>
+            </div>
+            <div class="avatar-options">
+                <div class="avatar-option" data-avatar="👤">👤</div>
+                <div class="avatar-option" data-avatar="👨">👨</div>
+                <div class="avatar-option" data-avatar="👩">👩</div>
+                <div class="avatar-option" data-avatar="🧑">🧑</div>
+                <div class="avatar-option" data-avatar="👦">👦</div>
+                <div class="avatar-option" data-avatar="👧">👧</div>
+                <div class="avatar-option" data-avatar="🧔">🧔</div>
+                <div class="avatar-option" data-avatar="👱">👱</div>
+                <div class="avatar-option" data-avatar="👨‍🦱">👨‍🦱</div>
+                <div class="avatar-option" data-avatar="👩‍🦱">👩‍🦱</div>
+                <div class="avatar-option" data-avatar="👨‍🦰">👨‍🦰</div>
+                <div class="avatar-option" data-avatar="👩‍🦰">👩‍🦰</div>
+                <div class="avatar-option" data-avatar="👱‍♀️">👱‍♀️</div>
+                <div class="avatar-option" data-avatar="👱‍♂️">👱‍♂️</div>
+                <div class="avatar-option" data-avatar="🧓">🧓</div>
+                <div class="avatar-option" data-avatar="👴">👴</div>
+                <div class="avatar-option" data-avatar="👵">👵</div>
+                <div class="avatar-option" data-avatar="👶">👶</div>
+                <div class="avatar-option" data-avatar="🦸">🦸</div>
+                <div class="avatar-option" data-avatar="🦹">🦹</div>
+                <div class="avatar-option" data-avatar="🧙">🧙</div>
+                <div class="avatar-option" data-avatar="🧚">🧚</div>
+                <div class="avatar-option" data-avatar="🧛">🧛</div>
+                <div class="avatar-option" data-avatar="🧜">🧜</div>
+                <div class="avatar-option" data-avatar="🧝">🧝</div>
+                <div class="avatar-option" data-avatar="🧞">🧞</div>
+                <div class="avatar-option" data-avatar="🧟">🧟</div>
+                <div class="avatar-option" data-avatar="🤖">🤖</div>
+                <div class="avatar-option" data-avatar="👽">👽</div>
+                <div class="avatar-option" data-avatar="🎃">🎃</div>
+                <div class="avatar-option" data-avatar="👻">👻</div>
+                <div class="avatar-option" data-avatar="💀">💀</div>
+                <div class="avatar-option" data-avatar="🐱">🐱</div>
+                <div class="avatar-option" data-avatar="🐶">🐶</div>
+                <div class="avatar-option" data-avatar="🐭">🐭</div>
+                <div class="avatar-option" data-avatar="🐹">🐹</div>
+                <div class="avatar-option" data-avatar="🐰">🐰</div>
+                <div class="avatar-option" data-avatar="🦊">🦊</div>
+                <div class="avatar-option" data-avatar="🐻">🐻</div>
+                <div class="avatar-option" data-avatar="🐼">🐼</div>
+                <div class="avatar-option" data-avatar="🐨">🐨</div>
+                <div class="avatar-option" data-avatar="🐯">🐯</div>
+                <div class="avatar-option" data-avatar="🦁">🦁</div>
+                <div class="avatar-option" data-avatar="🐮">🐮</div>
+                <div class="avatar-option" data-avatar="🐷">🐷</div>
+                <div class="avatar-option" data-avatar="🐸">🐸</div>
+                <div class="avatar-option" data-avatar="🐵">🐵</div>
+                <div class="avatar-option" data-avatar="🐔">🐔</div>
+                <div class="avatar-option" data-avatar="🐧">🐧</div>
+                <div class="avatar-option" data-avatar="🐦">🐦</div>
+                <div class="avatar-option" data-avatar="🐤">🐤</div>
+                <div class="avatar-option" data-avatar="🦆">🦆</div>
+                <div class="avatar-option" data-avatar="🦅">🦅</div>
+                <div class="avatar-option" data-avatar="🦉">🦉</div>
+                <div class="avatar-option" data-avatar="🦇">🦇</div>
+                <div class="avatar-option" data-avatar="🐺">🐺</div>
+                <div class="avatar-option" data-avatar="🐗">🐗</div>
+                <div class="avatar-option" data-avatar="🐴">🐴</div>
+                <div class="avatar-option" data-avatar="🦄">🦄</div>
+                <div class="avatar-option" data-avatar="🐝">🐝</div>
+                <div class="avatar-option" data-avatar="🐛">🐛</div>
+                <div class="avatar-option" data-avatar="🦋">🦋</div>
+                <div class="avatar-option" data-avatar="🐌">🐌</div>
+                <div class="avatar-option" data-avatar="🐞">🐞</div>
+                <div class="avatar-option" data-avatar="🐜">🐜</div>
+                <div class="avatar-option" data-avatar="🦟">🦟</div>
+                <div class="avatar-option" data-avatar="🦗">🦗</div>
+                <div class="avatar-option" data-avatar="🕷️">🕷️</div>
+                <div class="avatar-option" data-avatar="🦂">🦂</div>
+                <div class="avatar-option" data-avatar="🐢">🐢</div>
+                <div class="avatar-option" data-avatar="🐍">🐍</div>
+                <div class="avatar-option" data-avatar="🦎">🦎</div>
+                <div class="avatar-option" data-avatar="🦖">🦖</div>
+                <div class="avatar-option" data-avatar="🦕">🦕</div>
+                <div class="avatar-option" data-avatar="🐙">🐙</div>
+                <div class="avatar-option" data-avatar="🦑">🦑</div>
+                <div class="avatar-option" data-avatar="🦐">🦐</div>
+                <div class="avatar-option" data-avatar="🦞">🦞</div>
+                <div class="avatar-option" data-avatar="🦀">🦀</div>
+                <div class="avatar-option" data-avatar="🐡">🐡</div>
+                <div class="avatar-option" data-avatar="🐠">🐠</div>
+                <div class="avatar-option" data-avatar="🐟">🐟</div>
+                <div class="avatar-option" data-avatar="🐬">🐬</div>
+                <div class="avatar-option" data-avatar="🐳">🐳</div>
+                <div class="avatar-option" data-avatar="🐋">🐋</div>
+                <div class="avatar-option" data-avatar="🦈">🦈</div>
+                <div class="avatar-option" data-avatar="🐊">🐊</div>
+                <div class="avatar-option" data-avatar="🐅">🐅</div>
+                <div class="avatar-option" data-avatar="🐆">🐆</div>
+                <div class="avatar-option" data-avatar="🦓">🦓</div>
+                <div class="avatar-option" data-avatar="🦍">🦍</div>
+                <div class="avatar-option" data-avatar="🦧">🦧</div>
+                <div class="avatar-option" data-avatar="🐘">🐘</div>
+                <div class="avatar-option" data-avatar="🦛">🦛</div>
+                <div class="avatar-option" data-avatar="🦏">🦏</div>
+                <div class="avatar-option" data-avatar="🐪">🐪</div>
+                <div class="avatar-option" data-avatar="🐫">🐫</div>
+                <div class="avatar-option" data-avatar="🦒">🦒</div>
+                <div class="avatar-option" data-avatar="🐃">🐃</div>
+                <div class="avatar-option" data-avatar="🐂">🐂</div>
+                <div class="avatar-option" data-avatar="🐄">🐄</div>
+                <div class="avatar-option" data-avatar="🐎">🐎</div>
+                <div class="avatar-option" data-avatar="🐖">🐖</div>
+                <div class="avatar-option" data-avatar="🐏">🐏</div>
+                <div class="avatar-option" data-avatar="🐑">🐑</div>
+                <div class="avatar-option" data-avatar="🦙">🦙</div>
+                <div class="avatar-option" data-avatar="🐐">🐐</div>
+                <div class="avatar-option" data-avatar="🦌">🦌</div>
+                <div class="avatar-option" data-avatar="🐕">🐕</div>
+                <div class="avatar-option" data-avatar="🐩">🐩</div>
+                <div class="avatar-option" data-avatar="🦮">🦮</div>
+                <div class="avatar-option" data-avatar="🐈">🐈</div>
+                <div class="avatar-option" data-avatar="🦃">🦃</div>
+                <div class="avatar-option" data-avatar="🐓">🐓</div>
+                <div class="avatar-option" data-avatar="🦚">🦚</div>
+                <div class="avatar-option" data-avatar="🦜">🦜</div>
+                <div class="avatar-option" data-avatar="🦢">🦢</div>
+                <div class="avatar-option" data-avatar="🦩">🦩</div>
+                <div class="avatar-option" data-avatar="🕊️">🕊️</div>
+                <div class="avatar-option" data-avatar="🐇">🐇</div>
+                <div class="avatar-option" data-avatar="🦝">🦝</div>
+                <div class="avatar-option" data-avatar="🦨">🦨</div>
+                <div class="avatar-option" data-avatar="🦡">🦡</div>
+                <div class="avatar-option" data-avatar="🦦">🦦</div>
+                <div class="avatar-option" data-avatar="🦥">🦥</div>
+                <div class="avatar-option" data-avatar="🐁">🐁</div>
+                <div class="avatar-option" data-avatar="🐀">🐀</div>
+                <div class="avatar-option" data-avatar="🐿️">🐿️</div>
+                <div class="avatar-option" data-avatar="🦔">🦔</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="notification-container" id="notification-container"></div>
+
+    <script src="auth.js"></script>
+    <script src="utils.js"></script>
+    <script src="app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Check if user is logged in
+            if (!isLoggedIn()) {
+                window.location.href = 'login.html';
+                return;
+            }
+            
+            // Initialize profile
+            initProfile();
+            initThemeToggle();
+            initModals();
+            initLogout();
+            createParticles();
+            
+            // Load user data
+            loadUserData();
+        });
+        
+        function initProfile() {
+            // Load profile data
+            loadProfileData();
+            
+            // Update stats
+            updateStats();
+            
+            // Draw charts
+            drawCategoryChart();
+            drawWeeklyChart();
+            
+            // Update achievements
+            updateAchievements();
+            
+            // Set up edit profile button
+            document.getElementById('edit-profile-btn').addEventListener('click', () => {
+                openModal('edit-profile-modal');
+            });
+            
+            // Set up change avatar button
+            document.getElementById('change-avatar-btn').addEventListener('click', () => {
+                openModal('avatar-modal');
+            });
+            
+            // Set up avatar options
+            document.querySelectorAll('.avatar-option').forEach(option => {
+                option.addEventListener('click', () => {
+                    const avatar = option.dataset.avatar;
+                    changeAvatar(avatar);
+                    closeModal('avatar-modal');
+                });
+            });
+            
+            // Set up edit profile form
+            document.getElementById('edit-profile-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                saveProfileChanges();
+            });
+            
+            // Set up import/export buttons
+            document.getElementById('import-btn').addEventListener('click', () => {
+                document.getElementById('import-file-input').click();
+            });
+            
+            document.getElementById('import-btn-main').addEventListener('click', () => {
+                document.getElementById('import-file-input').click();
+            });
+            
+            document.getElementById('export-btn').addEventListener('click', () => {
+                exportData();
+            });
+            
+            document.getElementById('export-btn-main').addEventListener('click', () => {
+                exportData();
+            });
+            
+            document.getElementById('clear-data-btn').addEventListener('click', () => {
+                if (confirm('Are you sure you want to clear all data? This action cannot be undone.')) {
+                    clearAllData();
+                }
+            });
+            
+            // Set up file input
+            document.getElementById('import-file-input').addEventListener('change', (e) => {
+                const file = e.target.files[0];
+                if (file) {
+                    importData(file);
+                }
+            });
+        }
+        
+        function loadProfileData() {
+            const user = getCurrentUser();
+            
+            if (user) {
+                document.getElementById('profile-name').textContent = user.username || 'User';
+                document.getElementById('profile-email').textContent = user.email || 'user@example.com';
+                
+                // Set joined date
+                const joinedDate = user.createdAt ? new Date(user.createdAt).toLocaleDateString() : 'January 1, 2023';
+                document.getElementById('profile-joined').textContent = `Joined: ${joinedDate}`;
+                
+                // Set avatar
+                const avatar = user.avatar || '👤';
+                document.querySelector('.avatar-placeholder').textContent = avatar;
+                
+                // Set form values
+                document.getElementById('edit-name').value = user.username || '';
+                document.getElementById('edit-email').value = user.email || '';
+            }
+        }
+        
+        function saveProfileChanges() {
+            const name = document.getElementById('edit-name').value;
+            const email = document.getElementById('edit-email').value;
+            
+            // Validate
+            if (!name || !email) {
+                showNotification('Please fill in all fields', 'error');
+                return;
+            }
+            
+            if (!validateEmail(email)) {
+                showNotification('Please enter a valid email', 'error');
+                return;
+            }
+            
+            // Update user data
+            const user = getCurrentUser();
+            user.username = name;
+            user.email = email;
+            
+            saveCurrentUser(user);
+            
+            // Update UI
+            document.getElementById('profile-name').textContent = name;
+            document.getElementById('profile-email').textContent = email;
+            
+            // Close modal
+            closeModal('edit-profile-modal');
+            
+            showNotification('Profile updated successfully', 'success');
+        }
+        
+        function changeAvatar(avatar) {
+            // Update user data
+            const user = getCurrentUser();
+            user.avatar = avatar;
+            
+            saveCurrentUser(user);
+            
+            // Update UI
+            document.querySelector('.avatar-placeholder').textContent = avatar;
+            
+            showNotification('Avatar updated successfully', 'success');
+        }
+        
+        function updateStats() {
+            const habits = getHabits();
+            
+            // Calculate longest streak
+            let longestStreak = 0;
+            habits.forEach(habit => {
+                const streak = calculateStreak(habit);
+                if (streak > longestStreak) {
+                    longestStreak = streak;
+                }
+            });
+            
+            // Calculate total completions
+            let totalCompletions = 0;
+            habits.forEach(habit => {
+                if (habit.completedDates) {
+                    totalCompletions += habit.completedDates.length;
+                }
+            });
+            
+            // Calculate completion rate (last 30 days)
+            let totalPossible = habits.length * 30;
+            let totalCompleted = 0;
+            
+            const thirtyDaysAgo = new Date();
+            thirtyDaysAgo.setDate(thirtyDaysAgo.getDate() - 30);
+            
+            habits.forEach(habit => {
+                if (habit.completedDates) {
+                    const completedInLastMonth = habit.completedDates.filter(date => {
+                        const completedDate = new Date(date);
+                        return completedDate >= thirtyDaysAgo;
+                    }).length;
+                    totalCompleted += completedInLastMonth;
+                }
+            });
+            
+            const completionRate = totalPossible > 0 ? Math.round((totalCompleted / totalPossible) * 100) : 0;
+            
+            // Update DOM
+            document.getElementById('longest-streak').textContent = longestStreak;
+            document.getElementById('total-habits').textContent = habits.length;
+            document.getElementById('total-completions').textContent = totalCompletions;
+            document.getElementById('completion-rate').textContent = `${completionRate}%`;
+        }
+        
+        function drawCategoryChart() {
+            const canvas = document.getElementById('category-chart');
+            const ctx = canvas.getContext('2d');
+            
+            // Get habits and count by category
+            const habits = getHabits();
+            const categories = {};
+            
+            habits.forEach(habit => {
+                if (!categories[habit.category]) {
+                    categories[habit.category] = 0;
+                }
+                categories[habit.category]++;
+            });
+            
+            // Prepare data for pie chart
+            const data = Object.entries(categories);
+            const total = data.reduce((sum, [_, count]) => sum + count, 0);
+            
+            // Colors for categories
+            const colors = {
+                health: '#00d2ff',
+                productivity: '#9d50bb',
+                learning: '#ff6ec7',
+                fitness: '#00ff88',
+                mindfulness: '#ff9a00'
+            };
+            
+            // Draw pie chart
+            const centerX = canvas.width / 2;
+            const centerY = canvas.height / 2;
+            const radius = Math.min(centerX, centerY) - 20;
+            
+            let currentAngle = -Math.PI / 2;
+            
+            data.forEach(([category, count]) => {
+                const sliceAngle = (count / total) * 2 * Math.PI;
+                
+                // Draw slice
+                ctx.beginPath();
+                ctx.arc(centerX, centerY, radius, currentAngle, currentAngle + sliceAngle);
+                ctx.lineTo(centerX, centerY);
+                ctx.fillStyle = colors[category] || '#00d2ff';
+                ctx.fill();
+                
+                // Draw label
+                const labelAngle = currentAngle + sliceAngle / 2;
+                const labelX = centerX + Math.cos(labelAngle) * (radius * 0.7);
+                const labelY = centerY + Math.sin(labelAngle) * (radius * 0.7);
+                
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(`${category}`, labelX, labelY);
+                ctx.fillText(`${Math.round((count / total) * 100)}%`, labelX, labelY + 15);
+                
+                currentAngle += sliceAngle;
+            });
+        }
+        
+        function drawWeeklyChart() {
+            const canvas = document.getElementById('weekly-chart');
+            const ctx = canvas.getContext('2d');
+            
+            // Get habits and calculate weekly progress
+            const habits = getHabits();
+            const days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            const today = new Date();
+            const weekData = [];
+            
+            // Get data for the last 7 days
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date(today);
+                date.setDate(today.getDate() - i);
+                const dateString = date.toDateString();
+                
+                let completedCount = 0;
+                habits.forEach(habit => {
+                    if (habit.completedDates && habit.completedDates.includes(dateString)) {
+                        completedCount++;
+                    }
+                });
+                
+                weekData.push({
+                    day: days[date.getDay()],
+                    completed: completedCount,
+                    total: habits.length
+                });
+            }
+            
+            // Draw bar chart
+            const chartWidth = canvas.width - 40;
+            const chartHeight = canvas.height - 60;
+            const barWidth = chartWidth / weekData.length * 0.6;
+            const barSpacing = chartWidth / weekData.length * 0.4;
+            const maxTotal = Math.max(...weekData.map(d => d.total), 1);
+            
+            // Draw axes
+            ctx.strokeStyle = '#ffffff';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(20, 20);
+            ctx.lineTo(20, 20 + chartHeight);
+            ctx.lineTo(20 + chartWidth, 20 + chartHeight);
+            ctx.stroke();
+            
+            // Draw bars
+            weekData.forEach((data, index) => {
+                const barHeight = (data.completed / maxTotal) * chartHeight;
+                const x = 20 + index * (barWidth + barSpacing) + barSpacing / 2;
+                const y = 20 + chartHeight - barHeight;
+                
+                // Draw bar
+                ctx.fillStyle = '#00d2ff';
+                ctx.fillRect(x, y, barWidth, barHeight);
+                
+                // Draw day label
+                ctx.fillStyle = '#ffffff';
+                ctx.font = '12px Arial';
+                ctx.textAlign = 'center';
+                ctx.fillText(data.day, x + barWidth / 2, 20 + chartHeight + 15);
+                
+                // Draw count label
+                ctx.fillText(`${data.completed}/${data.total}`, x + barWidth / 2, y - 5);
+            });
+        }
+        
+        function updateAchievements() {
+            const habits = getHabits();
+            
+            // Check for Week Warrior achievement
+            let hasWeekStreak = false;
+            habits.forEach(habit => {
+                const streak = calculateStreak(habit);
+                if (streak >= 7) {
+                    hasWeekStreak = true;
+                }
+            });
+            
+            if (hasWeekStreak) {
+                document.getElementById('week-warrior-status').textContent = 'Unlocked';
+                document.getElementById('week-warrior-status').classList.add('unlocked');
+            }
+            
+            // Check for Month Master achievement
+            let hasMonthStreak = false;
+            habits.forEach(habit => {
+                const streak = calculateStreak(habit);
+                if (streak >= 30) {
+                    hasMonthStreak = true;
+                }
+            });
+            
+            if (hasMonthStreak) {
+                document.getElementById('month-master-status').textContent = 'Unlocked';
+                document.getElementById('month-master-status').classList.add('unlocked');
+            }
+            
+            // Check for Habit Hero achievement
+            let totalCompletions = 0;
+            habits.forEach(habit => {
+                if (habit.completedDates) {
+                    totalCompletions += habit.completedDates.length;
+                }
+            });
+            
+            if (totalCompletions >= 100) {
+                document.getElementById('habit-hero-status').textContent = 'Unlocked';
+                document.getElementById('habit-hero-status').classList.add('unlocked');
+            }
+        }
+        
+        function clearAllData() {
+            // Clear all data from localStorage
+            const user = getCurrentUser();
+            const username = user.username;
+            
+            localStorage.removeItem(`trackit:${username}:habits`);
+            localStorage.removeItem(`trackit:${username}:meta`);
+            
+            // Reload page
+            window.location.reload();
+            
+            showNotification('All data cleared successfully', 'success');
+        }
+        
+        function validateEmail(email) {
+            const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return re.test(email);
+        }
+        
+        function initModals() {
+            // Close modal when clicking the close button
+            document.querySelectorAll('.modal-close').forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    const modal = e.target.closest('.modal');
+                    closeModal(modal.id);
+                });
+            });
+            
+            // Close modal when clicking outside the modal content
+            document.querySelectorAll('.modal').forEach(modal => {
+                modal.addEventListener('click', (e) => {
+                    if (e.target === modal) {
+                        closeModal(modal.id);
+                    }
+                });
+            });
+        }
+        
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        function initThemeToggle() {
+            const themeToggle = document.getElementById('theme-toggle');
+            const icon = themeToggle.querySelector('.icon');
+            
+            themeToggle.addEventListener('click', () => {
+                document.body.classList.toggle('dark-mode');
+                document.body.classList.toggle('light-mode');
+                
+                if (document.body.classList.contains('dark-mode')) {
+                    icon.textContent = '🌙';
+                    localStorage.setItem('theme', 'dark');
+                } else {
+                    icon.textContent = '☀️';
+                    localStorage.setItem('theme', 'light');
+                }
+            });
+            
+            // Load saved theme
+            const savedTheme = localStorage.getItem('theme') || 'dark';
+            if (savedTheme === 'light') {
+                document.body.classList.remove('dark-mode');
+                document.body.classList.add('light-mode');
+                icon.textContent = '☀️';
+            }
+        }
+        
+        function initLogout() {
+            document.getElementById('logout-btn').addEventListener('click', () => {
+                logoutUser();
+                window.location.href = 'login.html';
+            });
+        }
+        
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 30;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                
+                const size = Math.random() * 5 + 1;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 20;
+                const duration = Math.random() * 20 + 10;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                
+                particlesContainer.appendChild(particle);
+            }
+        }
+    </script>
+</body>
+</html>
